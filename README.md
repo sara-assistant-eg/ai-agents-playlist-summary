@@ -45,6 +45,10 @@ google-chrome --headless --no-pdf-header-footer --print-to-pdf=ai-agents-playlis
 - الكود الأصلي للسلسلة على GitHub: [مسار Python](https://github.com/SarahGhanem/AI-Agents-with-Open-AI-SDK-and-Python) و[مسار n8n](https://github.com/SarahGhanem/AI-Sales-Agent).
 - التلخيص ده مادة تعليمية مستقلة، مش تابع للقناة.
 
+## المصدر
+
+Sarah Ghanem (AI & Automation بالعربي): [AI Agents من الصفر للاحتراف](https://youtube.com/playlist?list=PL9Qegr_MRNAE8b0L2yG7wG0cPB3FyDrUo). [AI Agents with OpenAI SDK and Python](https://github.com/SarahGhanem/AI-Agents-with-Open-AI-SDK-and-Python) · [AI Sales Agent](https://github.com/SarahGhanem/AI-Sales-Agent).
+
 ## الترخيص
 
-MIT للمحتوى المكتوب في الريبو. محتوى الفيديوهات نفسه ملك صاحبه.
+Copyright 2026 Mostafa Naeam. ترخيص النص التفسيري الأصلي في `summary.md` ومخرجاته المولّدة فقط هو [CC BY-NC-SA 4.0](LICENSE) ([شرح الترخيص المبسّط](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)). لا يشمل الترخيص فيديوهات Sarah Ghanem أو كودها.
