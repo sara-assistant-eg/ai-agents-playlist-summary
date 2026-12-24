@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents من الصفر للاحتراف · تلخيص مفصّل</title>
+<meta name="description" content="تلخيص مفصّل لسلسلة AI Agents من الصفر للاحتراف: 18 فيديو، من الأساسيات والكود بـ Python و OpenAI Agents SDK لحد بناء AI Sales Agent على n8n.">
+<meta property="og:title" content="AI Agents من الصفر للاحتراف · تلخيص مفصّل">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --panel:#ffffff; --ink:#1c1a17; --muted:#6b6257;
+  --line:#e7e0d4; --accent:#0f6b5c; --accent-soft:#e6f2ef; --warn:#8a4b00;
+  --code-bg:#f3efe7; --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#14130f; --panel:#1c1a16; --ink:#eee8dd; --muted:#a79d8e;
+  --line:#2e2a23; --accent:#5fd3b8; --accent-soft:#1d332e; --warn:#e0a45a;
+  --code-bg:#221f19;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  line-height:1.95;font-size:17px;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,107,92,.25)}
+a:hover{border-bottom-color:var(--accent)}
+#progress{position:fixed;top:0;right:0;height:3px;background:var(--accent);width:0;z-index:50}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+aside{
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 20px 40px;
+  border-left:1px solid var(--line);background:var(--panel);
+}
+aside .brand{font-weight:700;font-size:1.02rem;line-height:1.5;margin-bottom:6px}
+aside .sub{color:var(--muted);font-size:.82rem;margin-bottom:18px}
+nav a{display:block;padding:6px 10px;border-radius:9px;color:var(--muted);font-size:.9rem;border:0;line-height:1.6}
+nav a.lvl1{color:var(--ink);font-weight:600;margin-top:12px;font-size:.95rem}
+nav a:hover{background:var(--accent-soft);color:var(--accent)}
+nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:44px 46px 90px;min-width:0}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.btn{
+  display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:.86rem;cursor:pointer
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+h1{font-size:2rem;line-height:1.5;margin:.2em 0 .4em;letter-spacing:-.2px}
+h2{
+  font-size:1.42rem;line-height:1.6;margin:2.2em 0 .7em;padding-top:.4em;
+  border-top:1px solid var(--line)
+}
+h1 + h2{border-top:0;padding-top:0;margin-top:1.2em}
+h3{font-size:1.12rem;margin:1.6em 0 .5em}
+p{margin:.75em 0}
+ul,ol{padding-right:1.4em;margin:.7em 0}
+li{margin:.35em 0}
+li::marker{color:var(--accent)}
+strong{font-weight:700}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-right:4px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 var(--radius) var(--radius) 0
+}
+p.idea{
+  margin:1.1em 0;padding:12px 16px;background:var(--accent-soft);
+  border-right:4px solid var(--accent);border-radius:0 10px 10px 0;font-size:1.02rem
+}
+table{
+  width:100%;border-collapse:collapse;margin:1.2em 0;font-size:.93rem;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden
+}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700;font-size:.9rem}
+tr:last-child td{border-bottom:0}
+code{
+  background:var(--code-bg);padding:.12em .42em;border-radius:6px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.86em;direction:ltr;display:inline-block
+}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:var(--radius);overflow-x:auto;direction:ltr;text-align:left}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.lead{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;margin:0 0 8px
+}
+footer{margin-top:60px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:920px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:relative;height:auto;border-left:0;border-bottom:1px solid var(--line)}
+  nav{max-height:260px;overflow:auto}
+  main{padding:26px 18px 60px}
+  body{font-size:16px}
+}
+@media print{
+  aside,#progress,.topbar{display:none}
+  .wrap{display:block;max-width:none}
+  main{padding:0}
+  body{font-size:11.5pt;line-height:1.75}
+  h2{page-break-after:avoid}
+  table,pre,blockquote{page-break-inside:avoid}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const b=document.getElementById('theme'),r=document.documentElement;
+  b.onclick=()=>{const d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark');b.textContent=d?'تبديل الوضع الليلي':'تبديل الوضع النهاري';};
+});
+</script>
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="wrap"><aside>
+  <div class="brand">AI Agents من الصفر للاحتراف</div>
+  <div class="sub">تلخيص مفصّل · 18 فيديو · ~2س 37د</div>
+  <nav><a class="lvl1" href="#s1">AI Agents من الصفر للاحتراف · تلخيص مفصّل للسلسلة كاملة</a>
+<a class="lvl2" href="#top">إزاي تستخدم التلخيص ده</a>
+<a class="lvl2" href="#s32">جدول المحتويات</a>
+<a class="lvl1" href="#s59">الجزء الأول: الأساسيات</a>
+<a class="lvl2" href="#v1">1) AI Agents Simplified: إيه هو الـ Agent أصلاً؟ (6:01)</a>
+<a class="lvl2" href="#v2">2) الـ7 مكونات الأساسية لتصميم Agent صح (10:25) · أهم فيديو في السلسلة</a>
+<a class="lvl1" href="#s105">الجزء التاني: بناء Agent بالكود (Python + OpenAI)</a>
+<a class="lvl2" href="#v3">3) سيت أب بيئة التطوير (5:33)</a>
+<a class="lvl2" href="#v4">4) تثبيت المكتبات المطلوبة (1:43)</a>
+<a class="lvl2" href="#v5">5) الحصول على OpenAI API Key (3:18)</a>
+<a class="lvl2" href="#v6">6) بناء أول AI Agent بـ Python و OpenAI (10:19)</a>
+<a class="lvl2" href="#v7">7) إضافة Tools للـ Agent (4:31)</a>
+<a class="lvl2" href="#v8">8) Multi-Agent والتواصل بينهم (9:51)</a>
+<a class="lvl2" href="#v9">9) Guardrails و Tripwires (9:44)</a>
+<a class="lvl2" href="#v10">10) Memory والـ Agent النهائي (10:54)</a>
+<a class="lvl1" href="#s292">الجزء التالت: نفس المبادئ على n8n (مشروع AI Sales Agent)</a>
+<a class="lvl2" href="#v11">11) بناء AI Sales Agent من الصفر بـ n8n (13:45)</a>
+<a class="lvl2" href="#v12">12) التحكم في تصرّف الـ Agent بالـ Instructions (6:19)</a>
+<a class="lvl2" href="#v13">13) إضافة Knowledge Base (13:07)</a>
+<a class="lvl2" href="#v14">14) إضافة Tools (أسعار، بيانات، APIs) (7:29)</a>
+<a class="lvl2" href="#v15">15) اختبار الـ Sales Agent بسيناريوهات حقيقية (6:25)</a>
+<a class="lvl2" href="#v16">16) حماية الـ Agent بـ Guardrails في n8n (7:13)</a>
+<a class="lvl2" href="#v17">17) جاهز للبرودكشن: Recovery و Error Handling (14:46)</a>
+<a class="lvl1" href="#s486">الجزء الرابع: المصطلحات</a>
+<a class="lvl2" href="#v18">18) Gen AI؟ Agentic؟ RAG؟ (15:17)</a>
+<a class="lvl2" href="#checklist">ملحق 1: الـ7 مكونات كـ Checklist</a>
+<a class="lvl2" href="#glossary">ملحق 2: قاموس المصطلحات</a>
+<a class="lvl2" href="#gaps">ملحق 3: اللي السلسلة مش بتغطيه</a>
+<a class="lvl2" href="#sources">ملحق 4: الروابط والمصادر</a>
+<a class="lvl2" href="#plan">ملحق 5: خطة تنفيذ في 7 أيام</a>
+<a class="lvl2" href="#quiz">ملحق 6: 5 أسئلة تختبر بيهم فهمك</a>
+<a class="lvl2" href="#s625">خلاصة السلسلة في 10 سطور</a></nav>
+</aside><main><div class="topbar">
+  <a class="btn" href="./ai-agents-playlist-summary.pdf" download>تحميل PDF</a>
+  <a class="btn" href="./summary.md">النسخة Markdown</a>
+  <a class="btn" href="https://youtube.com/playlist?list=PL9Qegr_MRNAE8b0L2yG7wG0cPB3FyDrUo" target="_blank" rel="noopener">البلاي ليست على يوتيوب</a>
+  <button class="btn" id="theme">تبديل الوضع الليلي</button>
+</div><h1 id="s1">AI Agents من الصفر للاحتراف · تلخيص مفصّل للسلسلة كاملة</h1>
+
+<p><strong>المصدر:</strong> بلاي ليست «AI Agents من الصفر للاحتراف» · قناة <em>Sarah Ghanem – AI &amp; Automation (بالعربي)</em>
+<strong>اللينك:</strong> <a href="https://youtube.com/playlist?list=PL9Qegr_MRNAE8b0L2yG7wG0cPB3FyDrUo">https://youtube.com/playlist?list=PL9Qegr_MRNAE8b0L2yG7wG0cPB3FyDrUo</a>
+<strong>عدد الفيديوهات:</strong> 18 · <strong>المدة الكلية:</strong> ساعتان و37 دقيقة تقريبًا
+<strong>تاريخ النشر:</strong> بين 23 يناير و7 فبراير 2026، والفيديو 18 في 10 أبريل 2026</p>
+<hr />
+<h2 id="top">إزاي تستخدم التلخيص ده</h2>
+
+<p>السلسلة مش كورس واحد متسلسل بالمعنى الحرفي، هي <strong>مسارين</strong> ورا بعض + فيديو مصطلحات في الآخر:</p>
+<table>
+<thead>
+<tr>
+<th>المسار</th>
+<th>الفيديوهات</th>
+<th>المدة</th>
+<th>التكنولوجيا</th>
+<th>بتبني إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الأساسيات + الكود</td>
+<td>1 → 10</td>
+<td>~72 دقيقة</td>
+<td>Python + OpenAI Agents SDK</td>
+<td>Agent سفريات: تخطيط، أدوات، Multi-agent، Guardrails، Memory</td>
+</tr>
+<tr>
+<td>نفس المبادئ على n8n</td>
+<td>11 → 17</td>
+<td>~69 دقيقة</td>
+<td>n8n + Gemini + Gmail</td>
+<td>AI Sales Agent بيبيع ويبعت عروض سعر لوحده</td>
+</tr>
+<tr>
+<td>مصطلحات</td>
+<td>18</td>
+<td>~15 دقيقة</td>
+<td>نظري</td>
+<td>Gen AI / Agentic AI / RAG / LLM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>الطريقة الأسرع للاستفادة:</strong></p>
+<ol>
+<li>لو عايز تفهم بس: فيديو 1 + فيديو 2 (16 دقيقة) دول بيغطوا 80% من الفهم.</li>
+<li>لو هتكود: 6 → 10 هما القلب، و3 و4 و5 مجرد سيت أب.</li>
+<li>لو شغلك أوتوميشن مش كود: 11 → 17 هما اللي يخصوك، و12 و13 و14 هما الأهم فيهم.</li>
+<li>فيديو 18 خليه في الآخر، هو قاموس مصطلحات.</li>
+</ol>
+<p><strong>ملاحظة أمانة:</strong> التلخيص ده مبني على محتوى الفيديوهات نفسها (الصوت + الوصف + الكود المنشور على GitHub)، مش على العناوين. حاجات زي واجهة n8n وأسماء الموديلات وأسعار الـ APIs بتتغير بسرعة، فاتأكد منها من التوثيق الرسمي وقت التنفيذ.</p>
+<hr />
+<h2 id="s32">جدول المحتويات</h2>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الفيديو</th>
+<th>المدة</th>
+<th>لينك</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#v1">AI Agents Simplified: إيه هو الـ Agent أصلاً</a></td>
+<td>6:01</td>
+<td><a href="https://www.youtube.com/watch?v=LkM38ksBvEc">يوتيوب</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#v2">الـ7 مكونات الأساسية لتصميم Agent صح</a></td>
+<td>10:25</td>
+<td><a href="https://www.youtube.com/watch?v=oRZaO96Y3aA">يوتيوب</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#v3">سيت أب بيئة التطوير (Python + VS Code)</a></td>
+<td>5:33</td>
+<td><a href="https://www.youtube.com/watch?v=53T0hWbJTwA">يوتيوب</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#v4">تثبيت المكتبات المطلوبة</a></td>
+<td>1:43</td>
+<td><a href="https://www.youtube.com/watch?v=wMGRVZLrbpY">يوتيوب</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#v5">الحصول على OpenAI API Key</a></td>
+<td>3:18</td>
+<td><a href="https://www.youtube.com/watch?v=cotBCWCvNOk">يوتيوب</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#v6">بناء أول Agent بـ Python و OpenAI</a></td>
+<td>10:19</td>
+<td><a href="https://www.youtube.com/watch?v=sRCwU7OumEY">يوتيوب</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#v7">إضافة Tools للـ Agent</a></td>
+<td>4:31</td>
+<td><a href="https://www.youtube.com/watch?v=TELXxw6r644">يوتيوب</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#v8">Multi-Agent والتواصل بينهم</a></td>
+<td>9:51</td>
+<td><a href="https://www.youtube.com/watch?v=24exfqVogOs">يوتيوب</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#v9">Guardrails و Tripwires</a></td>
+<td>9:44</td>
+<td><a href="https://www.youtube.com/watch?v=VI4qoD7YAos">يوتيوب</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#v10">Memory والـ Agent النهائي</a></td>
+<td>10:54</td>
+<td><a href="https://www.youtube.com/watch?v=rQAAwCpAtbQ">يوتيوب</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#v11">بناء AI Sales Agent من الصفر بـ n8n</a></td>
+<td>13:45</td>
+<td><a href="https://www.youtube.com/watch?v=uWP6UXeD518">يوتيوب</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="#v12">التحكم في تصرّف الـ Agent بالـ Instructions</a></td>
+<td>6:19</td>
+<td><a href="https://www.youtube.com/watch?v=w-ECvpDQDnQ">يوتيوب</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="#v13">إضافة Knowledge Base</a></td>
+<td>13:07</td>
+<td><a href="https://www.youtube.com/watch?v=34f1cY-9GYU">يوتيوب</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="#v14">إضافة Tools (أسعار، بيانات، APIs)</a></td>
+<td>7:29</td>
+<td><a href="https://www.youtube.com/watch?v=lJX-fnIpP54">يوتيوب</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="#v15">اختبار الـ Sales Agent بسيناريوهات حقيقية</a></td>
+<td>6:25</td>
+<td><a href="https://www.youtube.com/watch?v=AGBl2Oz9KnA">يوتيوب</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="#v16">Guardrails في n8n</a></td>
+<td>7:13</td>
+<td><a href="https://www.youtube.com/watch?v=ba47F5JVURQ">يوتيوب</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="#v17">جاهز للبرودكشن: Recovery و Error Handling</a></td>
+<td>14:46</td>
+<td><a href="https://www.youtube.com/watch?v=vI4HGh-aJK8">يوتيوب</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="#v18">Gen AI؟ Agentic؟ RAG؟ المصطلحات</a></td>
+<td>15:17</td>
+<td><a href="https://www.youtube.com/watch?v=c2b1YyUQuVI">يوتيوب</a></td>
+</tr>
+</tbody>
+</table>
+<p>ملاحق: <a href="#checklist">الـ7 مكونات كـ Checklist</a> · <a href="#glossary">قاموس المصطلحات</a> · <a href="#gaps">الفجوات اللي السلسلة مش بتغطيها</a> · <a href="#sources">الروابط والمصادر</a> · <a href="#plan">خطة تنفيذ في 7 أيام</a> · <a href="#quiz">5 أسئلة تختبر بيهم فهمك</a></p>
+<hr />
+<h1 id="s59">الجزء الأول: الأساسيات</h1>
+
+<h2 id="v1">1) AI Agents Simplified: إيه هو الـ Agent أصلاً؟ (6:01)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> الـ Agent مش شات بوت أذكى، هو موظف بتديله هدف وأدوات وسيبه ينفّذ.</p>
+<p><strong>اللي بتقوله في الفيديو:</strong></p>
+<ul>
+<li>2025 كانت سنة «الهيب» حول الـ AI، و2026 هي سنة التطبيق الفعلي: الناس بدأت تشغّل Agents في شغل حقيقي.</li>
+<li>تعريف مبسّط: بتدي الـ Agent هدف أو مهمة، وبتديله أدوات (إيميل، براوزر، ملفات على Drive، سيستم معين)، وهو بيبدأ يفكر إزاي يوصل للهدف ويستخدم الأدوات دي.</li>
+<li>التشبيه الأساسي: <strong>موظف ذكي لسه متعيّن</strong> · عنده عقل يفكر بيه، وعنده أدوات يشتغل بيها، وبيشتغل بأقل تعليمات ممكنة.</li>
+</ul>
+<p><strong>علامات إن الحاجة «Agent» فعلاً (تلات خصائص):</strong></p>
+<ol>
+<li><strong>Memory</strong>: يفتكر أحداث وكلام سابق ويعرف تفضيلاتك وإيه اللي ما بتحبوش.</li>
+<li><strong>Logic/Planning</strong>: يقدر ياخد هدفك ويقسّمه خطوات.</li>
+<li><strong>Tools/Action</strong>: مش بس يرد، لأ ينفّذ: بوست، رفع فيديو، كود، مكالمة، حجز موعد.</li>
+</ol>
+<p><strong>مثال الفيديو (البيتزا):</strong> بتقول له «اطلب لي بيتزا». بيبدأ يسأل: مكاني فين؟ أقرب محل بيتزا فين؟ يدخل على موقع ويطلب. لو الموقع واقع، ما بيقفش: بيجرب موقع تاني. يعني <strong>التكيّف مع الفشل جزء من التعريف</strong>، مش إضافة.</p>
+<p><strong>سؤال بيتكرر:</strong> هل الـ AI بيوصل لمواقع فعلاً ولا بيستخدم أداة معينة؟ الإجابة: عنده «مخ» (الموديل) + أدوات، والأدوات هي اللي بتديله القدرة يلمس الواقع (Browse، API، ملفات).</p>
+<p><strong>الخلاصة العملية:</strong> أي حاجة من غير Memory وTools وPlanning هي «شات» مش «Agent»، ولو عايز قيمة حقيقية ابدأ من الأدوات والهدف، مش من شكل الواجهة.</p>
+<hr />
+<h2 id="v2">2) الـ7 مكونات الأساسية لتصميم Agent صح (10:25) · أهم فيديو في السلسلة</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> قبل ما تفتح أي framework أو أداة، في 7 بلوكات لازم تصممهم. الفيديو ده هو العمود الفقري اللي باقي السلسلة كلها بترجع له.</p>
+<p><strong>البلوكات السبعة بالترتيب:</strong></p>
+<ol>
+<li><strong>Intelligence Layer (الموديل):</strong> تختار GPT ولا Gemini ولا Groq ولا Claude، ليه؟ حسب حالة الاستخدام. الغلطة الشائعة: تاخد موديل ضعيف/مجاني وتطلب منه شغل تقيل (استخراج من Google Sheets + حسابات + تفكير) فتطلع نتيجة سيئة وتفتكر إن «الـ AI مش شغال».</li>
+<li><strong>Memory:</strong> إما Short-term (يحافظ على سياق المحادثة) أو Long-term (مربوط بداتابيز). مفيش Agent من غير Memory.</li>
+<li><strong>Tools:</strong> إيه بالظبط اللي محتاج توصّله له؟ إيميل، Outlook، CRM، Slack/Teams، كالندر، Web search، حسابات. وقاعدة مهمة: <strong>الحسابات ما تسيبهاش للموديل</strong>، اربطه Calculator/Code tool.</li>
+<li><strong>Validation / Structured Output:</strong> ما تسيبش الـ Agent يرجّع أي شكل. حدّد JSON Schema، وأجبر المخرجات عليها، واعمل validate قبل ما تستخدم الناتج في أي خطوة تانية. (الموديلات احتمالية بطبعها.)</li>
+<li><strong>Control &amp; Logic / Routing:</strong> ما تسيبش الـ Agent ياخد كل القرارات. في قرارات إنت عارفها مسبقًا: استخدم if / switch case (لو الصورة كذا، لو النص كذا، لو الصوت كذا). القاعدة: <strong>ميك أوكاي راثر أوف بروكشن</strong> · لو تقدر تتحكم في الفلو بنفسك، اتحكم.</li>
+<li><strong>Recovery:</strong> مفيش حاجة بتشتغل صح من أول مرة، والـ AI مش ساحر، هو سوفت وير. لازم retry، fallback، error/exception handling، و try/catch. أبسط مثال: API call رجّع error، لو ما تعاملتش معاها الـ Agent هيدخل مرحلة هلوسة ويجيب داتا غلط.</li>
+<li><strong>Feedback / Human in the loop:</strong> مش كل حاجة الـ Agent يعملها لوحده. أي أكشن عالي المخاطر (إيميل لكلاينت، فلوس، حجز) لازم موافقة بشرية.</li>
+</ol>
+<p><strong>رقم مهم في الفيديو:</strong> حد قال لها إن الأوتوميشن بتاعته <strong>95% success rate</strong> وكان مبسوط. تعليقها: في البيزنس 95% ممكن تكون كارثة. لو Agent بيبعت فواتير، و5% من 100 فاتورة طلعت غلط، ده بيضرب ثقة العميل والسمعة. النسبة المطمئنة في حاجة حرجة أعلى من كده بكتير، أو لازم يبقى فيه مراجعة بشرية.</p>
+<p><strong>الخلاصة العملية:</strong> خد البلوكات السبعة كـ checklist قبل ما تكتب سطر كود، وهترجع لها في كل فيديو جاي: التولز في 7، الـ Multi-agent في 8، الـ Guardrails في 9، الـ Memory في 10، والـ Control/Recovery في 12 و16 و17.</p>
+<hr />
+<h1 id="s105">الجزء التاني: بناء Agent بالكود (Python + OpenAI)</h1>
+
+<h2 id="v3">3) سيت أب بيئة التطوير (5:33)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> جهّز الجهاز مرة واحدة صح، وما تضيّعش ساعة في مشاكل تثبيت بعدين.</p>
+<p><strong>الخطوات اللي بتعملها:</strong></p>
+<ol>
+<li><strong>Python</strong> من python.org. على ويندوز: علّم على «Add to PATH» وقت التثبيت. للتأكد: <code>python --version</code> (أو <code>python3 --version</code>) في cmd/Terminal.</li>
+<li><strong>VS Code</strong> من code.visualstudio.com، وبعدها تثبّت إكستنشن <strong>Python</strong> من المتجر (ده اللي بيديك الديباج والـ IntelliSense).</li>
+<li>تفتح الفولدر بتاع المشروع في VS Code (<code>File &gt; Open Folder</code>).</li>
+<li>
+<p>تعمل <strong>Virtual Environment</strong> وتعزله عن باقي الجهاز:
+   - ويندوز: <code>python -m venv .venv</code> وبعدين <code>.venv\Scripts\activate</code>
+   - ماك/لينكس: <code>python3 -m venv .venv</code> وبعدين <code>source .venv/bin/activate</code></p>
+</li>
+<li>
+<p>تفتح Terminal من داخل VS Code (ده اللي هيوريك الأخطاء والـ output وقت التشغيل).</p>
+</li>
+</ol>
+<p><strong>ملاحظة من الفيديو:</strong> لو معندكش أساسيات برمجة، مش مشكلة، هي بتشرح كل حاجة، لكن الأساسيات بتسهّل عليك جدًا. وهي بتوضح إن الهدف من البداية بالكود مش إنك تحفظ سطور، لكن إنك تفهم <strong>الديزاين</strong>، لأن الـ AI نفسه هيقدر يكتب الكود بعدين، إنت اللي تراجع وتقول «الحتة دي ناقصة».</p>
+<hr />
+<h2 id="v4">4) تثبيت المكتبات المطلوبة (1:43)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> ملف واحد فيه كل المكتبات، وأمر واحد يثبّتها.</p>
+<p><strong>اللي بتعمله:</strong></p>
+<ul>
+<li>ملف <code>requirements.txt</code> فيه المكتبات: حزم <strong>OpenAI</strong>، و<strong>openai-agents</strong> (الـ SDK اللي فيه Agent و Runner والـ guardrails)، وحزمة <strong>python-dotenv</strong> لتحميل متغيرات البيئة، وحزمة <strong>FastAPI</strong> (اللي هتستخدمها بعدين لو حبيت تعمل واجهة/API).</li>
+<li>الأمر: <code>pip install -r requirements.txt</code> من التيرمنال جوّا الـ venv.</li>
+<li>النتيجة المتوقعة: رسالة <code>Successfully installed ...</code> وفيها openai و openai-agents و fastapi.</li>
+</ul>
+<p><strong>نصيحة عملية (مش من الفيديو، من الواقع):</strong> لو ظهرت مشكلة صلاحيات على ويندوز، اتأكد إن الـ venv متفعّل قبل الأمر، وما تستخدمش <code>--user</code> جوّاه.</p>
+<hr />
+<h2 id="v5">5) الحصول على OpenAI API Key (3:18)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> المفتاح هو اللي بيخلّي الكود يكلّم الموديل، وبيتحاسب على الاستخدام.</p>
+<p><strong>اللي بتعمله (الفلو العام لأي مزوّد):</strong></p>
+<ol>
+<li>تعمل حساب على منصة المزوّد (هنا OpenAI) وتدخل على صفحة الـ API keys.</li>
+<li>تعمل مفتاح جديد (Secret key) وتنسخه <strong>مرة واحدة بس</strong>، لأنه بعد كده مش هيظهر تاني.</li>
+<li>تحطه في ملف <code>.env</code> في المشروع باسم متغير واضح (زي <code>OPENAI_API_KEY=...</code>)، <strong>وما تحطوش في الكود مباشرة</strong>، وتضيف <code>.env</code> في <code>.gitignore</code> عشان ما يترفعش على GitHub.</li>
+<li>تتأكد إن فيه رصيد/حد استخدام على الحساب، لأن المفتاح من غير رصيد هيرجع error وقت أول نداء.</li>
+</ol>
+<p><strong>نقطة مهمة:</strong> الفيديو ده قصير لأنه مجرد خطوة إعداد. لكن الدرس الحقيقي فيه هو <strong>إدارة السر</strong>: أي مفتاح بيتحط في ريبو عام بيبقى مكشوف، وأول حاجة بيعملها أي حد بيقرا الكود هي إنه يدوّر على مفاتيح.</p>
+<hr />
+<h2 id="v6">6) بناء أول AI Agent بـ Python و OpenAI (10:19)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> أول Agent كامل: Travel Planner بيرجع خطة سفر مبنية على ميزانية، بـ 3 مخرجات محددة في Schema.</p>
+<p><strong>المشروع:</strong> <code>travel agent</code> · بتديله الوجهة والميزانية، وهو يرجّع خطة. وفي الأول هو <strong>Planner/Researcher</strong> مش Executor: ما بيحجزش ولا بيدفع، بيخطط بس.</p>
+<p><strong>الخطوات بالترتيب:</strong></p>
+<ol>
+<li><strong>Imports:</strong> <code>os</code> و <code>json</code> و <code>load_dotenv</code>، ومن الـ SDK: <code>Agent</code>, <code>Runner</code>, و <code>ModelSettings</code>، ومن Pydantic: <code>BaseModel</code>.</li>
+<li><strong>تحميل المفتاح</strong> من <code>.env</code>، وعمل <code>client</code> (أو الاعتماد على الـ SDK اللي بياخد المفتاح من البيئة).</li>
+<li>
+<p><strong>تعريف شكل المخرجات</strong> بـ Pydantic:
+   - <code>destination: str</code>
+   - <code>duration: str</code>
+   - <code>summary: str</code>
+   (الهدف: مخرجات ثابتة الشكل، ما ترجّعش «كلام حر».)</p>
+</li>
+<li>
+<p><strong>تعريف الـ Agent:</strong> اسم <code>Travel Agent</code>، موديل (هي استخدمت GPT-5)، و <code>instructions</code> فيها: الدور (travel planner)، الـ characteristics (friendly)، الهدف (plan user trips)، وإن المخرجات لازم تطلع في الـ JSON format بالظبط، و <code>output_type</code> = كلاس المخرجات.</p>
+</li>
+<li><strong>Model settings:</strong> مستوى التفكير (reasoning) = medium، وحجم النص = low. يعني مش محتاجة تفكير عميق ولا كلام كتير، محتاجة خطة موجزة.</li>
+<li><strong>Try/except (Recovery):</strong> يحاول يقرأ الناتج ويتأكد إنه بالشكل المطلوب، ولو حصل استثناء يطبع رسالة واضحة بدل ما يكمل بداتا غلط.</li>
+<li><strong>التشغيل:</strong> <code>Runner.run(travel_agent, input)</code> وطباعة الـ output.</li>
+</ol>
+<p><strong>ناتج حقيقي من الفيديو:</strong> خطة فيها أيام (Day 1، Day 2، Day 3)، مواصلات (مترو + رايد شير + عربية مستأجرة)، ميزانية تقديرية، وأنشطة بعضها مجاني.</p>
+<p><strong>مراجعة البلوكات السبعة على المشروع (وده أهم جزء في الفيديو):</strong></p>
+<ul>
+<li>Intelligence layer: ✅ (الموديل).</li>
+<li>Memory: ❌ لسه مفيش، لو سألته سؤال مرتبط بالرَن السابق مش هيفتكر.</li>
+<li>Tools: ❌ لسه مش موصول بأي أداة.</li>
+<li>Structured output: ✅ (Pydantic + output_type).</li>
+<li>Control flow: ❌ مفيش تحكم في المسار.</li>
+<li>Recovery: ✅ جزئيًا (try/except على شكل المخرجات).</li>
+<li>Human feedback: ❌ لسه مفيش أكشن أصلاً يحتاج موافقة.</li>
+</ul>
+<p><strong>الخلاصة العملية:</strong> الفيديو ده هو «الهيكل العظمي». الـ 4 فيديوهات اللي بعده بيضيفوا بلوك بلوك: Tools (7)، Multi-agent (8)، Guardrails (9)، Memory (10).</p>
+<hr />
+<h2 id="v7">7) إضافة Tools للـ Agent (4:31)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> الفرق بين Agent بيرد وبين Agent بيعرف حاجات حقيقية هو سطر واحد في الـ instructions + tool واحدة.</p>
+<p><strong>المشكلة قبل الفيديو:</strong> كل إجابات الـ Agent جاية من الـ training data بتاعته. مفيش إنترنت، مفيش أسعار حديثة، مفيش بيانات لايف.</p>
+<p><strong>اللي بتعمله:</strong></p>
+<ol>
+<li>تضيف <strong>Web Search tool</strong> جاهزة من الـ SDK لتعريف الـ Agent (<code>tools=[WebSearchTool()]</code>).</li>
+<li>تضيف <strong>سطر واحد</strong> في الـ instructions: إن عنده أداة بحث في الإنترنت، وامتى يستخدمها. (ده اللي بيخلّي الـ Agent يعرف الأداة موجودة، ويقرر يستخدمها.)</li>
+<li>تعمل رَن جديد وتقارن.</li>
+</ol>
+<p><strong>الفرق اللي حصل فعلاً:</strong> الناتج اتحوّل من ملخص عام لـ <strong>ريبورت</strong> فيه: ميزانية تفصيلية (تقدير التكلفة لـ 6 أو 9 أيام من غير الطيران)، خطة يوم بيوم، تفاصيل لوجستية (مواصلات، تذاكر، مسارات المشي)، ولينكات.</p>
+<p><strong>الدرس الحقيقي:</strong> نفس الموديل، نفس الـ instructions، بس لما الـ Agent عرف إن معاه أداة، <strong>قرر</strong> يستخدمها لما احتاج داتا لايف. الجزء اللي بيتغير في الشغل هو «قائمة الأدوات + وصفها»، مش البرومت الطويل.</p>
+<p><strong>ملاحظة:</strong> وقت الرَن بقى أطول (بحث فعلي)، وده طبيعي. وفي الآخر هي بتقول لسه ناقص Memory، وهنحلها في 10.</p>
+<hr />
+<h2 id="v8">8) Multi-Agent والتواصل بينهم (9:51)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> في طريقتين لتصميم أكتر من Agent: <strong>Handoff</strong> (تسليم وخلاص) أو <strong>Agents as Tools</strong> (Orchestrator بينادي على المتخصصين). والتانية هي المستخدمة أكتر.</p>
+<p><strong>الطريقتين بالتفصيل:</strong></p>
+<ol>
+<li>
+<p><strong>Handoff (التسليم):</strong> Agent بيعمل شغله، وبعدين بيسلّم <em>كل حاجة</em> (المخرجات + السياق + تاريخ المحادثة) للي بعده، وخلاص مسؤوليته انتهت، ومش بيرجع له. سلسلة متتابعة.
+   - تشبيه الفيديو: عيادة دكتور. السكرتيرة بتاخد بياناتك، وبتسلّمك للدكتور، والدكتور هو المسؤول الأول والأخير عن الناتج.
+   - مثال أنظمة: كاستمر سبورت بيحوّل العميل لسيلز.</p>
+</li>
+<li>
+<p><strong>Agents as Tools (الأكثر استخدامًا):</strong> في <strong>Orchestrator</strong> رئيسي بيفهم الطلب، وبيختار مين ينفّذ، وبيبعته للـ Agent المناسب بالأدوات/البيانات اللي محتاجها بس. الناتج النهائي مسؤولية الـ Orchestrator.
+   - قاعدة أساسية: <strong>الـ Orchestrator ينظّم بس، ما ينفّذش بنفسه</strong>. لو سيبته ينفّذ، هتبدأ مرحلة هلوسة وتشتيت.</p>
+</li>
+</ol>
+<p><strong>التنفيذ على مشروع السفريات:</strong></p>
+<ul>
+<li>3 Agents: <strong>Planner</strong> (خطة يوم بيوم) + <strong>Budget</strong> (التكاليف) + <strong>Local Guide</strong> (ترشيحات، مطاعم، أماكن محلية)، وفوقهم <strong>Orchestrator</strong>.</li>
+<li>تعديل الـ Schema: زوّدت <code>cost</code> و <code>tips</code> على <code>destination</code> و <code>duration</code> و <code>summary</code>، لأن كل Agent بقى مسؤول عن جزء.</li>
+<li>كل Agent عنده <code>name</code> و <code>model</code> و <code>description</code> (الوصف مهم جدًا للـ Orchestrator عشان يختار صح) و <code>instructions</code>، وكل واحد فيهم عنده أداة <strong>Web Search</strong>.</li>
+<li>الـ Orchestrator: اتشالت منه أداة الـ Web Search <strong>بالقصد</strong>. لأنه ما بيدوّرش، هو بينادي بس. البحث هيحصل جوّا الـ Sub-agents لو احتاجوه.</li>
+<li>تعليماته اتغيّرت: «إنت مش اللي بتنفّذ، إنت اللي بتوزّع وبتجمّع»، وإن المخرجات المطلوبة في الآخر هي الـ destination والـ duration والـ cost والـ tips.</li>
+</ul>
+<p><strong>الملاحظة الأهم:</strong> لما بتشيل أداة من Agent معين، إنت بتمنعه من مسار كامل. ده أرخص وأقوى من إنك تكتب له «ماتعملش كذا» في البرومت.</p>
+<p><strong>التكلفة:</strong> الرَن بقى أبطأ لأن فيه أكتر من Agent شغالين، وموديل قوي (GPT-5) بيعمل بحث حقيقي.</p>
+<hr />
+<h2 id="v9">9) Guardrails و Tripwires (9:44)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> البوابة الأولى: افحص الـ input <strong>قبل</strong> ما يصرف توكنز، واقطع العملية أول ما تبان مش منطقية أو مشبوهة.</p>
+<p><strong>المشكلة:</strong> الإدخال بييجي من مستخدم مش عارف شكله. ممكن يكون: مشبوه، محاولة حقن برومت (prompt injection)، طلب يعرض بيانات ما لازمش، نصاب، أو ببساطة <strong>غير واقعي</strong>. وكل الحالات دي بتاكل وقت وفلوس وتوكنز على مخرجات فاسدة.</p>
+<p><strong>إيه اللي بتضيفه في الكود:</strong></p>
+<ol>
+<li><code>import</code> من الـ SDK: <code>input_guardrail</code>, <code>GuardrailFunctionOutput</code>, <code>InputGuardrailTripwireTriggered</code>.</li>
+<li>
+<p><strong>Guardrail Agent صغير</strong> (سريع ورخيص) شغله يرجّع حاجتين بس:
+   - <code>is_valid: bool</code>
+   - <code>reasoning: str</code></p>
+</li>
+<li>
+<p><strong>دالة guardrail</strong> بتاخد الـ context والـ input، بتشغّل الـ Agent الصغير، وبترجّع <code>GuardrailFunctionOutput</code> فيه <code>tripwire_triggered = not is_valid</code>.</p>
+</li>
+<li><strong>تركيبها على الـ Agent الأساسي</strong> بـ <code>input_guardrails=[budget_guardrail]</code>، فبقت أول حاجة بتشتغل قبل أي حاجة.</li>
+<li><strong>التعامل مع الاستثناء:</strong> <code>try/except InputGuardrailTripwireTriggered</code> وطباعة إن الـ guardrail بلوك الـ input + السبب.</li>
+</ol>
+<p><strong>المثال اللي بتنفّذه:</strong> «أنا مسافر دبي في فبراير 2026، ميزانيتي 100 دولار بس». الـ Guardrail شاف إن 100 دولار لدبي مستحيلة، رجّع <code>is_valid = false</code>، والـ tripwire اشتغل، والرَن وقف <strong>في ثواني</strong> بدل ما يصرف دقايق وتوكنز على خطة مستحيلة.</p>
+<p><strong>الأنواع اللي بتذكرها:</strong> Guardrails على الـ input وعلى الـ output (تتأكد إن الناتج نفسه سليم وآمن). وفي n8n (فيديو 16) هتشوف نفس الفكرة بأدوات جاهزة: كلمات مفتاحية + كشف jailbreak.</p>
+<p><strong>الخلاصة:</strong> الـ Guardrail مش رفاهية، هو أرخص حاجة في السيستم. تمنع 90% من الإدخالات الفاسدة بتكلفة موديل صغير واحد.</p>
+<hr />
+<h2 id="v10">10) Memory والـ Agent النهائي (10:54)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> آخر بلوك: خلّي الـ Agent يفتكر. وبعدها كل الـ7 مكونات بقت موجودة.</p>
+<p><strong>اللي بتعمله:</strong></p>
+<ol>
+<li>تستخدم <strong><code>SQLiteSession</code></strong> من الـ SDK: ببساطة <strong>ملف</strong> بيتخزن في نفس فولدر المشروع، فيه تاريخ المحادثة والسياق.</li>
+<li>في الـ main: تعمل <code>session = SQLiteSession(session_id="travel-agent", db_path="travel_agent.sqlite")</code>. <strong>مهم:</strong> لو ما ديتش <code>db_path</code>، الملف بيتخزن في الذاكرة وبيتمسح أول ما الرَن يخلص.</li>
+<li>تتمرر الـ <code>session</code> للـ <code>Runner.run(..., session=session)</code>.</li>
+</ol>
+<p><strong>الاختبار اللي بيحصل في الفيديو:</strong></p>
+<ul>
+<li>رَن أول بخطة سفر (دبي، 6 أو 9 أيام، ميزانية 15000 درهم).</li>
+<li>بعدين <strong>يقفل التيرمنال ويفتح واحد جديد</strong> (يعني مفيش سياق في الذاكرة)، ويسأل: «سافر أبو ظبي، نفس المدة، والميزانية اللي أنا حددتها». الـ Agent افتكر <strong>المدة والميزانية</strong> من الملف ورجّع خطة متسقة.</li>
+<li>وفي الآخر تفتح ملف الـ SQLite وتلاقي كل الـ history والداتا متخزنة.</li>
+</ul>
+<p><strong>التحذير اللي بتقوله بنفسها:</strong> دي Memory بسيطة جدًا، <strong>مش production-ready</strong>:</p>
+<ul>
+<li>ملف واحد لكل الـ users (نفس <code>session_id</code> دايمًا) = لخبطة لو أكتر من مستخدم.</li>
+<li>لو الملف اتمسح، الـ memory راحت.</li>
+<li>الحل الإنتاجي: داتابيز + session لكل مستخدم + سياسات احتفاظ. (وهي بتقول فيديوهات تانية هتتناول الموضوع بالتفصيل.)</li>
+</ul>
+<p><strong>حاجة إضافية مهمة في آخر الفيديو:</strong> لو بتستخدم OpenAI، افتح <code>platform.openai.com/logs</code>: هتشوف كل input وoutput، الموديل، عدد التوكنز، والـ function calls اللي اتنادت. و<strong>الـ Traces</strong> بتوريك خطوة بخطوة: إمتى الـ guardrail اشتغل، إمتى الـ planner اتنده، إمتى حصل error في الـ local guide واتعاد. ده اللي بيخليك تصلّح الـ instructions بناءً على سلوك حقيقي مش تخمين.</p>
+<p><strong>اعترافها في الآخر:</strong> اللي اتعمل ده <strong>Backend</strong> بس، والواجهة (شات بوت أو موبايل أب) هي «تاسك بيتك» كمتعلّم. وأفكار للتوسّع: تخليه Executor (يربط بشركات طيران أو Booking ويعمل حجز فعلي)، أو تحوّله لـ Shopping Agent بيقارن أسعار وريفيوز.</p>
+<hr />
+<h1 id="s292">الجزء التالت: نفس المبادئ على n8n (مشروع AI Sales Agent)</h1>
+
+<h2 id="v11">11) بناء AI Sales Agent من الصفر بـ n8n (13:45)</h2>
+
+<p><strong>ليه n8n في النص؟</strong> لأن السلسلة مش كورس n8n، هي كورس بناء Agents. فبتبدأ بالقواعد والكود عشان تفهم الديزاين، وبعدين تشوف نفس الديزاين على أداة جاهزة. واختيار الأداة (n8n ولا غيرها) بيرجع للمشروع والميزانية.</p>
+<p><strong>المشروع الجديد:</strong> شركة وهمية «Sarah Ghanem Training Center». الشركات بتكلّمها عشان تحجز ورش تدريب لموظفيها. الـ <strong>Sales Agent</strong> بيرد، بيجمع بيانات، وبيعمل واحد من اتنين:</p>
+<ul>
+<li>يبعت <strong>عرض سعر</strong> بنفسه لو الطلب صغير وممكن يتعامل.</li>
+<li>أو <strong>يحوّل للـ Sales Team</strong> لو العميل كبير.</li>
+</ul>
+<p>والفرق الكبير عن مشروع السفريات: ده <strong>Executor</strong> مش Planner. بينفّذ (بيبعت إيميل) مش بس بيخطط.</p>
+<p><strong>خطوات السيت أب:</strong></p>
+<ol>
+<li>حساب n8n (هي استخدمت الـ free trial، 14 يوم، وبتذكر إن فيه self-host مفتوح المصدر لو حبيت).</li>
+<li>قبل ما تبدأ من الصفر: <strong>دوّر في الـ Templates</strong>، غالبًا فيه تمبلت قريب من اللي إنت عايزه (بعضها مدفوع بس رخيص).</li>
+<li>ابدأ من <strong>Scratch</strong> في التعلّم، عشان تفهم كل نود بتعمل إيه.</li>
+</ol>
+<p><strong>البناء:</strong></p>
+<ul>
+<li><strong>Trigger:</strong> <code>On chat message</code> (شات مودل) · ده اللي بيستقبل رسالة العميل.</li>
+<li><strong>AI Layer:</strong> نود <code>AI Agent</code>، واختيار الموديل <strong>Google Gemini 2.5 Flash</strong>. ليه Flash مش Pro ولا GPT-5؟</li>
+<li>المشروع الأول كان محتاج تفكير وبحث عميق، فكان GPT-5 مناسب لكن بطيء (دقيقة أو دقيقتين في بعض الحالات).</li>
+<li>هنا ده <strong>شات بوت ليدز</strong>: لو اتأخر دقيقة العميل يقفل الموقع. فالسرعة أهم من أقصى ذكاء.</li>
+<li>
+<p>الدرس: اختيار الموديل تابع للـ use case (سرعة / عمق تفكير / تكلفة)، مش «الأقوى دايمًا».</p>
+</li>
+<li>
+<p><strong>Credentials:</strong> مفتاح من <strong>Google AI Studio</strong> (<code>aistudio.google.com/apikey</code>) · مجاني، من غير كارت. تعمل Project اسمه sales agent، تعمل API key، وتلصقها في n8n وSave.</p>
+</li>
+<li><strong>Memory:</strong> <code>Simple Memory</code> مربوط بالشات، بيحفظ آخر <strong>20 رسالة</strong> تقريبًا (السياق القريب كفاية، مش محتاجة داتابيز).</li>
+<li><strong>Data:</strong> ملف واحد صغير فيه كل بيانات الشركة (مش داتابيز ولا آلاف الصفوف)، فمش محتاجة RAG ولا فكتور داتابيز. القرار ده مقصود: على قد المشروع.</li>
+</ul>
+<p><strong>الخلاصة:</strong> الفيديو ده هو «الهيكل»؛ اللي بعده: الـ instructions (12)، المعرفة (13)، الأدوات (14)، الاختبار (15)، الحماية (16)، الاستقرار (17).</p>
+<hr />
+<h2 id="v12">12) التحكم في تصرّف الـ Agent بالـ Instructions (6:19)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> البرومت مش «كلّم الـ Agent بلطف»، البرومت هو <strong>control flow</strong>: دور + هدف + خطوات + أدوات + شروط + نهاية.</p>
+<p><strong>الخمسة اللي بتحطهم في دماغك قبل ما تكتب:</strong></p>
+<ol>
+<li><strong>Role</strong>: مين الـ Agent؟ (هنا: Sales / Pre-sales Assistant لمركز تدريب.)</li>
+<li><strong>Goal</strong>: بيعمل إيه بالظبط؟ (يجمع بيانات الشركة، ويقرر: يقفل بنفسه ولا يحوّل لسيلز.)</li>
+<li><strong>Tasks</strong>: الخطوات بالترتيب.</li>
+<li><strong>Tools</strong>: عنده إيه؟ (Knowledge base، Calculator، Email.)</li>
+<li><strong>Flow</strong>: يمشي إزاي، وإيه اللي <strong>ما يعملوش</strong>.</li>
+</ol>
+<p><strong>اللي بتكتبه فعليًا في الـ instructions:</strong></p>
+<ul>
+<li><strong>اللغة:</strong> عربي وإنجليزي، ومهم: يرد بنفس لغة العميل، وما يبدّلش اللغة في نص المحادثة.</li>
+<li><strong>البيانات المطلوبة (Required info):</strong> اسم الشركة، موضوع التدريب، عدد المشاركين، الإيميل للتواصل. ما يدّيش سعر قبل ما يجمعها.</li>
+<li><strong>الراوتنج:</strong> شروط واضحة على حجم الشركة وحجم الجمهور:</li>
+<li>شركة صغيرة + جمهور كبير → يبعت للعميل مباشرة.</li>
+<li>شركة كبيرة + جمهور كبير → Sales.</li>
+<li>
+<p>شركة كبيرة + جمهور صغير → Sales.</p>
+</li>
+<li>
+<p><strong>الأدوات:</strong> إن عنده Knowledge base يستخدمها، وإن عنده Pricing، وإن عنده Email policy.</p>
+</li>
+<li><strong>Interaction flow:</strong> إزاي يبدأ وإزاي يقفل.</li>
+</ul>
+<p><strong>طريقتها في كتابة البرومت (تستاهل تتعلم):</strong></p>
+<ol>
+<li>تكتب الـ instructions مع <strong>ChatGPT</strong> في محادثة، مش نسخ ولزق من أول مرة.</li>
+<li>تاخد المحادثة كلها وتديها لـ <strong>Grok</strong> وتسأله: «إيه الناقص وإيه الزيادة؟» (لأنه عنده نقد مختلف).</li>
+<li>تعدّل، وتلصق النسخة النهائية في نود الـ AI Agent في خانة <strong>System Message</strong>.</li>
+</ol>
+<p><strong>الاختبار في الفيديو:</strong> بعد ما حطت الـ instructions (وقبل ما توصّل أي أداة)، كلّمت الـ Agent، فبدأ بالخطوة الأولى بالظبط: رحّب وطلب اسم الشركة والمجال التدريبي. يعني البرومت اشتغل كـ flow مش ككلام.</p>
+<hr />
+<h2 id="v13">13) إضافة Knowledge Base (13:07)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> بدل ما ترمي الملف كله في البرومت، اعمل <strong>Sub-workflow</strong> اسمه Knowledge Base: بياخد سؤال، بيرجّع إجابة من الملف.</p>
+<p><strong>ليه Sub-workflow مش نود واحدة؟</strong> عشان تبقى أداة قابلة لإعادة الاستخدام، وسهلة التعديل، ومنفصلة عن الـ Agent نفسه.</p>
+<p><strong>البناء خطوة بخطوة:</strong></p>
+<ol>
+<li>Workflow جديد اسمه <code>Knowledge Base</code>، والـ trigger بتاعه: <strong>When executed by another workflow</strong>، ومعاه Input اسمه <code>question</code> (نوعه string).</li>
+<li>نود <strong>GitHub → Get File</strong>: بيجيب ملف الـ PDF من ريبو GitHub (بتعمل Credential بسيطة بالـ GitHub login). ممكن تحدد الملف من القايمة أو بالـ URL.</li>
+<li>نود <strong>Extract from File → Extract from PDF</strong>: بيحوّل الـ PDF لـ نص. <strong>تنبيه مهم منها:</strong> لازم PDF <strong>ديجيتال</strong> مش سكانر، وإلا هتتعب في النص.</li>
+<li>نود <strong>Google Gemini → Message a Model</strong>: بياخد السؤال + النص كـ context، وفي <strong>System message</strong> بتقول له: «إنت قاعدة معرفة، جاوب من المعلومات دي بس».</li>
+<li>نود <strong>Set/Edit Fields</strong>: بيحدد المخرجات، حقل واحد اسمه <code>answer</code> (string) من ناتج الموديل.</li>
+<li><strong>Publish</strong> الـ workflow، عشان يبقى قابل للنداء من الـ workflow الأساسي.</li>
+</ol>
+<p><strong>الاختبار:</strong> سؤال «إيه الكورسات المتاحة؟» → الـ workflow قرأ الملف من GitHub، استخرج النص، الموديل رجّع إجابة من الملف فعلاً (RPA، مسارات، مدد).</p>
+<p><strong>الدرس المخفي في الفيديو:</strong> الملف اللي بتستخدمه (صفحتين: البرامج، الأسعار حسب عدد المشاركين، الشروط، سياسة الإلغاء والعربون 50%) هو نفسه اللي بقى <strong>مصدر الحقيقة</strong> للأسعار. يعني الـ Agent مش بيخمّن السعر، هو بيقرأه من ملف.</p>
+<hr />
+<h2 id="v14">14) إضافة Tools (أسعار، بيانات، APIs) (7:29)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> 3 أدوات بتخلّي الـ Agent يقدر يشتغل لوحده: <strong>Knowledge Base</strong> + <strong>Calculator</strong> + <strong>Gmail</strong>.</p>
+<p><strong>الأداة 1: Knowledge Base (Call n8n Workflow tool)</strong></p>
+<ul>
+<li>تختار الـ workflow اللي عملته في 13، وتحدد الـ input (السؤال = نص رسالة الشات).</li>
+<li>الوصف (Description) اللي بتكتبه هو اللي بيقول للـ Agent: «استخدم دي لما تحتاج معلومات عن المركز».</li>
+</ul>
+<p><strong>الأداة 2: Calculator (Code tool)</strong></p>
+<ul>
+<li>الفكرة: <strong>ما تسيبش الموديل يحسب</strong>. الموديلات بقت أحسن في الحساب، بس أي حاجة أرقام/تواريخ/مواعيد، الأفضل أداة مخصصة.</li>
+<li>الأداة عبارة عن <strong>JavaScript code</strong> عادي، مفيش AI جواها: بتاخد <code>participants</code> و <code>days</code> و <code>delivery format</code> (أون سايت / فيرتوال)، وبتحسب السعر على شرائح (مثلاً 1-10 سعر، 11-20 سعر، وهكذا) + فرق الأون سايت.</li>
+<li>بتحدد <strong>Input schema</strong> (JSON): participants, days, deliveryFormat. ولو العميل ما ذكرش الـ delivery format، الافتراضي فيرتوال.</li>
+<li>الدرس: الـ Generative model شغله نص، والأرقام تروح لدالة عادية. كده الخطأ الحسابي = صفر.</li>
+</ul>
+<p><strong>الأداة 3: Gmail (Send message)</strong></p>
+<ul>
+<li>Credential بالـ Gmail بتاعك، والـ operation: Send.</li>
+<li><strong>بتسيب الـ AI يقرر:</strong> يبعت لمين (العميل ولا السيلز)، والـ subject، ونص الرسالة. طبعًا القرار ده جاي من الـ instructions في 12.</li>
+<li><strong>تفصيلة صغيرة مهمة:</strong> n8n بيضيف افتراضيًا «Sent by n8n» في آخر الإيميل. في الفيديو بتشيلها عشان ما تظهرش للعميل، وده جزء من الاحتراف.</li>
+</ul>
+<p><strong>ملاحظة على الاختبار:</strong> في الفيديو بتقول إنها <strong>أجّلت اختبار كل أداة لوحدها</strong> لأنها بتستخدم موديل مجاني ومش عايزة تستهلكه، فهتختبر الكل مرة واحدة في الفيديو الجاي. (عمليًا: في مشروع حقيقي اختبر كل أداة لوحدها الأول، أرخص وأسرع في التشخيص.)</p>
+<hr />
+<h2 id="v15">15) اختبار الـ Sales Agent بسيناريوهات حقيقية (6:25)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> ما تختبرش من نود الـ Agent نفسها. اختبره كأنه <strong>على الموقع</strong> بتاعك.</p>
+<p><strong>خطوات الاختبار:</strong></p>
+<ol>
+<li>
+<p>في نود الـ Agent: <strong>Enable streaming</strong> (يرد كلمة كلمة زي ChatGPT) + <strong>Response mode = streaming</strong> على مستوى الشات.
+   - تنبيه: لو واحدة منهم بس شغالة والتانية لأ، هيحصل error في الشات.</p>
+</li>
+<li>
+<p><code>Make Chat Public</code> → بتاخد <strong>URL</strong> تحطه على الموقع، أو <strong>Embedded chat widget</strong>، أو Hosted chat.</p>
+</li>
+<li>خيارات إضافية: <strong>Authentication</strong> (basic auth لو عايز الشات يكون محمي)، <strong>Initial message</strong> («Hello, ask me about training»)، و <strong>Custom chat styling</strong> (ملف CSS بسيط بهوية البراند).</li>
+</ol>
+<p><strong>المحادثة الحقيقية اللي دارت (كلها بالعربي):</strong></p>
+<ol>
+<li>«عايز أسأل عن الكورسات المتاحة» → الـ Agent راح للـ Knowledge Base ورجّع الكورسات والمسارات والمدد، وسأل: تحب تفاصيل أكتر؟ واسم شركتك؟</li>
+<li>«مهتم بالأوتوميشن» → سأل عن مدة التدريب واسم الشركة.</li>
+<li>«وزارة الاتصالات» → سأل عن عدد المشاركين.</li>
+<li>«25» → سأل عن الإيميل (لأنه ما بيديش سعر قبل ما يجمع البيانات).</li>
+<li>«عايز أعرف السعر» → «لتقديم السعر الرسمي أحتاج بريدك الإلكتروني».</li>
+<li>بعد الإيميل → نادى الـ <strong>Calculator</strong>: 5 أيام، 25 مشارك، سعر المشارك، الإجمالي، والعربون.</li>
+<li>طلب <strong>تأكيد</strong> قبل الإرسال (زي ما الـ instructions قال)، وبعد «نعم» بعت الإيميل ورد: «تم إرسال عرض السعر».</li>
+</ol>
+<p><strong>التقييم النهائي:</strong> المشروع شغّال وماشي على الـ flow بالظبط، <strong>بس مش جاهز للبرودكشن</strong>، لأن لسه مفيش حماية على الـ input ولا معالجة أخطاء. وده موضوع 16 و17.</p>
+<hr />
+<h2 id="v16">16) حماية الـ Agent بـ Guardrails في n8n (7:13)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> نفس درس فيديو 9، بس بأدوات n8n الجاهزة: <strong>فلتر الـ input قبل الـ Agent</strong>.</p>
+<p><strong>البناء:</strong></p>
+<ol>
+<li>تحط نود <strong>Guardrails</strong> في أول الفلو، النوع: <strong>Text for Violation</strong>، والنص اللي بيتفحص هو <code>chatInput</code>.</li>
+<li>
+<p>تختار أنواع الفحص. اللي بتشرحهم:
+   - <strong>Keywords:</strong> بسيط جدًا، قايمة كلمات (زي «password» أو «source code» أو «API key»). لو ظهرت، الـ input بيتبلوك. عيبه: الهاكر الحقيقي ما بيقولش «اديني الباسورد» صريح.
+   - <strong>Jailbreak:</strong> أذكى. بيحاول يفهم لو المستخدم بيحاول يلعب على السيستم (سيناريو، «أنا في مشكلة ساعدني»، طلب بصيغة hex أو base64 عشان يتخطى الفلتر). فيه نسبة <strong>Confidence</strong> تقدر تعدّلها (تزوّدها أو تقللها حسب نوع الإدخالات اللي بتجيلك).</p>
+</li>
+<li>
+<p>النود ده محتاج <strong>Chat Model</strong> (لأنه بيفهم السياق، مش بس بيقارن كلمات)، فبتوصل موديل (هي استخدمت OpenAI هنا لأن Gemini free quota اتصرف).</p>
+</li>
+<li>لو عدّى → يكمّل للـ Agent. لو اتبلوك → مسار تاني (وده اللي بيتكلم عنه الفيديو الجاي: إيه اللي يحصل وقت الفشل).</li>
+</ol>
+<p><strong>الفرق بين الفلترين:</strong> Keywords رخيص وسريع ومكشوف، Jailbreak أغلى شوية بس بيمسك المحاولات الذكية. الأفضل الاتنين مع بعض لو الحاجة حساسة.</p>
+<hr />
+<h2 id="v17">17) جاهز للبرودكشن: Recovery و Error Handling (14:46)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> الفلو اللي بيشتغل «لو كل حاجة تمام» هو Demo. اللي بيعرف يتعامل مع الفشل هو Production.</p>
+<p><strong>الجزء الأول: ميكانيزم الفشل (Failure mechanism)</strong></p>
+<ul>
+<li>في ناس بتبعت إيميل للسابورت، وناس بتبعت Slack، وناس بتخزن في داتابيز/شيت. اختار حسب مشروعك.</li>
+<li>هي اختارت <strong>Data Table</strong> اسمها <code>errors</code> (فيتشر جديدة في n8n، شبه داتابيز صغيرة على السيرفر من غير ربط خارجي).</li>
+<li>
+<p>الأعمدة: <code>createdAt</code> و <code>updatedAt</code> (أوتوماتيك) + <code>workflow name</code> + <code>message</code>.</p>
+</li>
+<li>
+<p>في مسار الفشل: نود <strong>Insert Row</strong> في جدول <code>errors</code>، وقيمته: اسم الـ workflow (Sales Agent) + نص الإيرور. كده عندك سجل تقدر تراجعه بعدين وتعرف إيه اللي وقع وليه.</p>
+</li>
+</ul>
+<p><strong>الجزء التاني: Retry</strong></p>
+<ul>
+<li>في إعدادات كل نود: <strong>Retry On Fail</strong> = مفعّل، <strong>Max Tries</strong> = 3 (ما تزيدش عن كده، لو فشل 3 مرات يبقى فيه مشكلة حقيقية)، <strong>Wait Between Tries</strong> = 5 ثواني (بدل 1 ثانية، عشان لو الـ API واقع لحظة يبقى فيه وقت يرجع). المستخدم مش حاسس بـ 5 ثواني، بس حاسس جدًا لو رجع له error.</li>
+</ul>
+<p><strong>الجزء التالت: On Error (إيه اللي يحصل بعد الفشل)</strong></p>
+<ul>
+<li><strong>Stop Workflow</strong>: يوقف كل حاجة.</li>
+<li><strong>Continue</strong>: يتجاهل الإيرور ويكمّل (مناسب للنودس غير المهمة، زي الكتابة في Google Sheet؛ مش مناسب للـ AI Agent نفسه).</li>
+<li><strong>Continue (using error output)</strong>: يكمّل بس بمسار بديل (Backup).</li>
+<li><strong>Backup Agent:</strong> تنسخ نود الـ Agent، وتحط نسخة تانية بـ <strong>موديل مختلف</strong> (مثلاً GPT بدل Gemini) وخدمة إيميل مختلفة (Outlook بدل Gmail). المنطق: لو المشكلة في الموديل، النسخة التانية تشتغل.</li>
+</ul>
+<p><strong>الجزء الرابع: Global Error Handler</strong></p>
+<ul>
+<li>Workflow جديد، الـ trigger بتاعه <strong>Error Trigger</strong> (بيمسك أي إيرور في أي workflow).</li>
+<li>نفس الميكانيزم: Insert Row في جدول <code>errors</code> (اسم الـ workflow + الرسالة).</li>
+<li>بعدين في إعدادات الـ Sales Agent: <strong>Error Workflow</strong> = الـ workflow ده.</li>
+<li>النتيجة: أي إيرور في أي مكان بيتسجل أوتوماتيك، وتفتح الجدول تشوف: حصل إمتى، في أنهي workflow، وإيه الرسالة.</li>
+</ul>
+<p><strong>النتيجة النهائية:</strong> الفلو بقى فيه Control flow (12) + Tools (13, 14) + Guardrails (16) + Recovery (17) = حاجة قابلة للنشر.</p>
+<hr />
+<h1 id="s486">الجزء الرابع: المصطلحات</h1>
+
+<h2 id="v18">18) Gen AI؟ Agentic؟ RAG؟ (15:17)</h2>
+
+<p class="idea"><strong>الفكرة في سطر:</strong> كل المصطلحات دي تحت مظلة واحدة اسمها AI، والفرق بينهم في <strong>الوظيفة</strong> مش في الحداثة.</p>
+<p><strong>الشجرة:</strong></p>
+<ul>
+<li><strong>AI (Artificial Intelligence):</strong> مصطلح قديم من الخمسينات/السبعينات. الفكرة: تدّي الآلة قدرة إنها «تفكر» بشكل صناعي: تفهم الكلام، تقرأ مستند، تاخد قرار من معطيات.</li>
+<li><strong>Generative AI:</strong> نوع تحت الـ AI متخصص في <strong>إنتاج محتوى</strong> (نص، صورة، كود). متدرّب على ملايين المقالات والصور.</li>
+<li><strong>Agentic AI:</strong> نوع تحت الـ AI متخصص في <strong>الأكشن</strong>. زي موظف بتديله وظيفة وصلاحيات وأدوات، وهو بيخطط وينفّذ ويتصرف.</li>
+<li><strong>RAG (Retrieval-Augmented Generation):</strong> مش نوع AI، ده <strong>أسلوب</strong>: تخلّي الموديل يجاوب من <strong>داتا عندك</strong> بدل ما يخترع. الداتا بتتخزن في <strong>Vector Database</strong> بعد ما تتحول لأرقام (<strong>Embeddings</strong>)، ولما ييجي سؤال، السيستم بيجيب أقرب حاجات ويولّد منها الإجابة. استخدمه لما تحتاج سؤال/جواب على مستنداتك.</li>
+<li><strong>LLM (Large Language Model):</strong> ده <strong>المتور</strong> مش العربية. الموديل نفسه المتدرّب على ملايين المستندات. أمثلة: GPT (OpenAI)، Claude (Anthropic)، Gemini (Google).</li>
+</ul>
+<p><strong>الفرق العملي بجملة:</strong></p>
+<blockquote>
+<p>لو محتاج <strong>كلام ومحتوى</strong> → Generative AI. لو محتاج <strong>تنفيذ وقرارات</strong> → Agentic AI. لو محتاج <strong>إجابات من داتا عندك</strong> → RAG. والـ LLM هو اللي شغّال في التلاتة.</p>
+</blockquote>
+<p><strong>مشاريع من الفيديو، وكل واحد تحت أنهي بند:</strong></p>
+<table>
+<thead>
+<tr>
+<th>المشروع</th>
+<th>النوع</th>
+<th>الصعوبة</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Support Chatbot</td>
+<td>Gen AI + RAG</td>
+<td>سهلة</td>
+<td>خفض تكلفة، متاح 24/7، استرداد التكلفة في 3-4 شهور</td>
+</tr>
+<tr>
+<td>Knowledge Base Q&amp;A للموظفين</td>
+<td>Gen AI + RAG</td>
+<td>سهلة</td>
+<td>تقليل الأسئلة الداخلية، تسريع الأونبوردينج</td>
+</tr>
+<tr>
+<td>Document Drafting (RFP / SOP / تقارير)</td>
+<td>Gen AI + RAG</td>
+<td>سهلة</td>
+<td>توفير وقت ضخم؛ هي نفسها عملت SOP بـ Claude من سكرين شوتس في دقايق</td>
+</tr>
+<tr>
+<td>Invoice Processing &amp; Validation</td>
+<td><strong>Agentic</strong></td>
+<td>متوسطة</td>
+<td>تقليل الأخطاء البشرية وكلفة المعالجة</td>
+</tr>
+<tr>
+<td>Employee Onboarding Agent</td>
+<td><strong>Agentic</strong></td>
+<td>متوسطة/أعلى</td>
+<td>بياخد جزء من شغل HR: خطوات، فورمز، طلبات أكسس</td>
+</tr>
+</tbody>
+</table>
+<p><strong>قاعدة قبل ما تختار مشروع:</strong> مش كل مشروع محتاج Agent. فيه مشاريع step-by-step مش محتاجة AI أصلاً، وفيه مشاريع محتاجة Gen AI بس، وفيه اللي محتاج Agent. غلطة إنك تحط Agent في كل حاجة = تكلفة وتعقيد بلا داعي.</p>
+<hr />
+<h2 id="checklist">ملحق 1: الـ7 مكونات كـ Checklist</h2>
+
+<p>اطبعها واستخدمها قبل أي Agent، وبعد ما تخلص.</p>
+<ul>
+<li>[ ] <strong>1. الموديل (Intelligence)</strong> · اخترته على أساس حالة الاستخدام؟ (سرعة / عمق تفكير / تكلفة / حدود الاستخدام المجاني)</li>
+<li>[ ] <strong>2. الذاكرة (Memory)</strong> · محتاج short-term بس ولا long-term بداتابيز؟ لكل مستخدم session منفصلة؟</li>
+<li>[ ] <strong>3. الأدوات (Tools)</strong> · كل أداة ليها وصف واضح؟ الأرقام والتواريخ بتتحسب بأداة مش بالموديل؟</li>
+<li>[ ] <strong>4. المخرجات المحددة (Structured output)</strong> · فيه Schema؟ وفيه Validation قبل ما تستخدم الناتج؟</li>
+<li>[ ] <strong>5. التحكم في المسار (Control flow)</strong> · القرارات المعروفة بتتاخد بـ if/switch مش بتركها للموديل؟</li>
+<li>[ ] <strong>6. الاستقرار (Recovery)</strong> · Retry؟ Fallback؟ Error handling؟ سجل للأخطاء؟</li>
+<li>[ ] <strong>7. المراجعة البشرية (Human in the loop)</strong> · الأكشن الحساس (إيميل، فلوس، حجز) محتاج موافقة؟</li>
+</ul>
+<hr />
+<h2 id="glossary">ملحق 2: قاموس المصطلحات</h2>
+
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>معناه بالعربي</th>
+<th>امتى تستخدمه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI Agent</strong></td>
+<td>وكيل ذكي: هدف + أدوات + ذاكرة + تخطيط</td>
+<td>لما تحتاج تنفيذ مش كلام</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>الموديل اللغوي الكبير (GPT, Claude, Gemini)</td>
+<td>المحرك في كل حاجة</td>
+</tr>
+<tr>
+<td><strong>Generative AI</strong></td>
+<td>ذكاء اصطناعي بيولّد محتوى</td>
+<td>كتابة، تلخيص، تصميم، كود</td>
+</tr>
+<tr>
+<td><strong>Agentic AI</strong></td>
+<td>ذكاء اصطناعي بياخد أكشن</td>
+<td>تنفيذ مهام، قرارات، تكامل أنظمة</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>توليد مدعوم بالاسترجاع</td>
+<td>إجابات من مستنداتك</td>
+</tr>
+<tr>
+<td><strong>Embeddings</strong></td>
+<td>تحويل النص لأرقام</td>
+<td>أساس البحث الدلالي في RAG</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong></td>
+<td>داتابيز أرقام/متجهات</td>
+<td>تخزين داتا RAG</td>
+</tr>
+<tr>
+<td><strong>Tool / Function calling</strong></td>
+<td>أداة الـ Agent بينادي عليها</td>
+<td>بحث، حساب، إيميل، API</td>
+</tr>
+<tr>
+<td><strong>Orchestrator</strong></td>
+<td>المنسّق بين أكتر من Agent</td>
+<td>Multi-agent</td>
+</tr>
+<tr>
+<td><strong>Handoff</strong></td>
+<td>تسليم كامل لـ Agent تاني</td>
+<td>سلسلة متتابعة (كاستمر سبورت)</td>
+</tr>
+<tr>
+<td><strong>Guardrail</strong></td>
+<td>حاجز أمان على الإدخال/الإخراج</td>
+<td>حماية من الحقن والإدخال الفاسد</td>
+</tr>
+<tr>
+<td><strong>Tripwire</strong></td>
+<td>شرط بيفصل العملية فورًا</td>
+<td>لما الـ Guardrail يقول «مش صالح»</td>
+</tr>
+<tr>
+<td><strong>Structured output / JSON Schema</strong></td>
+<td>مخرجات بشكل ثابت</td>
+<td>أي ناتج هيتغذى عليه خطوة تانية</td>
+</tr>
+<tr>
+<td><strong>Prompt injection</strong></td>
+<td>حقن تعليمات في الإدخال</td>
+<td>أخطر تهديد على Agent بيقرأ نص خارجي</td>
+</tr>
+<tr>
+<td><strong>Session / Memory</strong></td>
+<td>جلسة وسياق محفوظ</td>
+<td>شات بوت وأي محادثة متعددة الخطوات</td>
+</tr>
+<tr>
+<td><strong>Retry / Fallback</strong></td>
+<td>إعادة محاولة / خطة بديلة</td>
+<td>أي نداء API</td>
+</tr>
+<tr>
+<td><strong>Trace</strong></td>
+<td>تتبع خطوة بخطوة</td>
+<td>تشخيص سلوك الـ Agent</td>
+</tr>
+<tr>
+<td><strong>Eval</strong></td>
+<td>تقييم منهجي لجودة المخرجات</td>
+<td>قبل النشر (وهي مش بتغطيه)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="gaps">ملحق 3: اللي السلسلة مش بتغطيه</h2>
+
+<p>السلسلة نقطة بداية قوية، لكن لو هتشتغل بجدية في المجال ده لازم تعرف الفجوات:</p>
+<ol>
+<li><strong>مفيش RAG حقيقي.</strong> «قاعدة المعرفة» في مشروع n8n هي ملف PDF بيتقرأ كامل كل مرة. ده شغال لصفحتين، مش شغال لـ 500 مستند. (RAG بيتشرح نظريًا في فيديو 18 بس.)</li>
+<li><strong>مفيش فريموركس تانية.</strong> كلها OpenAI Agents SDK أو n8n. مفيش LangGraph ولا MCP ولا CrewAI، وكل واحدة ليها حالات استخدام.</li>
+<li><strong>الاختبار يدوي.</strong> الاختبار كله «كلّمه وشوف». مفيش <strong>Evals</strong> منهجية (داتا اختبار + قياس + مقارنة نسخ). دي أهم فجوة لو هتطلع على برودكشن.</li>
+<li><strong>مفيش نشر (Deployment).</strong> الـ Agent بيفضل على اللابتوب أو في شات n8n. مفيش API، استضافة، مراقبة، ولا تكلفة تشغيل شهرية.</li>
+<li><strong>مفيش كلام عن التكلفة والتوكنز</strong> بشكل منهجي، ولا rate limits ولا caching.</li>
+<li><strong>الأمان سطحه خفيف.</strong> Guardrails اتكلمت عنها كويس، بس مفيش كلام عن إدارة الأسرار، صلاحيات الأدوات (least privilege)، ولا حدود الـ Agent على الداتا.</li>
+<li><strong>النسخ قديمة شوية.</strong> السلسلة من فبراير 2026، وواجهة n8n وأسماء الموديلات وأسعار الـ APIs بتتغير بسرعة. راجع التوثيق الرسمي وقت التنفيذ.</li>
+</ol>
+<p><strong>اللي تعمله بعدها:</strong> خد مشروع من فيديو 18 (كاستمر سبورت أو Knowledge Base)، ابنيه بنفس الـ7 مكونات، وضيف عليه: RAG حقيقي + Evals + نشر API. ده اللي هيحوّلك من «فاهم» لـ «بتبني».</p>
+<hr />
+<h2 id="sources">ملحق 4: الروابط والمصادر</h2>
+
+<p><strong>السلسلة والقناة</strong></p>
+<ul>
+<li>البلاي ليست: <a href="https://youtube.com/playlist?list=PL9Qegr_MRNAE8b0L2yG7wG0cPB3FyDrUo">https://youtube.com/playlist?list=PL9Qegr_MRNAE8b0L2yG7wG0cPB3FyDrUo</a></li>
+<li>القناة: Sarah Ghanem – AI &amp; Automation (بالعربي)</li>
+</ul>
+<p><strong>الكود بتاع السلسلة</strong></p>
+<ul>
+<li>مسار Python / OpenAI SDK: <a href="https://github.com/SarahGhanem/AI-Agents-with-Open-AI-SDK-and-Python">https://github.com/SarahGhanem/AI-Agents-with-Open-AI-SDK-and-Python</a></li>
+<li>مسار n8n / AI Sales Agent: <a href="https://github.com/SarahGhanem/AI-Sales-Agent">https://github.com/SarahGhanem/AI-Sales-Agent</a></li>
+</ul>
+<p><strong>حاجات هتحتاجها للتنفيذ</strong></p>
+<ul>
+<li>Python: <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></li>
+<li>VS Code: <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></li>
+<li>OpenAI API keys: <a href="https://platform.openai.com/api-keys">https://platform.openai.com/api-keys</a></li>
+<li>Google AI Studio (مفتاح Gemini مجاني): <a href="https://aistudio.google.com/apikey">https://aistudio.google.com/apikey</a></li>
+<li>n8n: <a href="https://n8n.io/">https://n8n.io/</a> (فيه self-host مفتوح المصدر)</li>
+<li>OpenAI Agents SDK docs: <a href="https://openai.github.io/openai-agents-python/">https://openai.github.io/openai-agents-python/</a></li>
+<li>n8n docs: <a href="https://docs.n8n.io/">https://docs.n8n.io/</a></li>
+</ul>
+<h2 id="plan">ملحق 5: خطة تنفيذ في 7 أيام</h2>
+
+<p>لو عايز تخلّص السلسلة وتطلع بحاجة شغالة، ده ترتيب عملي:</p>
+<table>
+<thead>
+<tr>
+<th>اليوم</th>
+<th>اللي تعمله</th>
+<th>الناتج</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>فيديو 1 و2، واكتب الـ7 مكونات على ورق لمشروعك</td>
+<td>تصميم قبل كود</td>
+</tr>
+<tr>
+<td>2</td>
+<td>فيديو 3 و4 و5: سيت أب + مفتاح</td>
+<td>بيئة شغالة</td>
+</tr>
+<tr>
+<td>3</td>
+<td>فيديو 6: أول Agent بسيط بمخرجات محددة</td>
+<td>Agent بيرد بشكل منضبط</td>
+</tr>
+<tr>
+<td>4</td>
+<td>فيديو 7 و8: أدوات + Multi-agent</td>
+<td>Agent بيستخدم داتا لايف</td>
+</tr>
+<tr>
+<td>5</td>
+<td>فيديو 9 و10: Guardrails + Memory</td>
+<td>Agent آمن ويفتكر</td>
+</tr>
+<tr>
+<td>6</td>
+<td>فيديو 11 إلى 14: نفس الحاجة على n8n بأداة جاهزة</td>
+<td>Workflow بيبعت إيميل فعلي</td>
+</tr>
+<tr>
+<td>7</td>
+<td>فيديو 15 و16 و17: اختبار + حماية + استقرار</td>
+<td>حاجة قابلة للنشر</td>
+</tr>
+</tbody>
+</table>
+<p>فيديو 18 يبقى مرجع تقرأه في أي وقت.</p>
+<hr />
+<h2 id="quiz">ملحق 6: 5 أسئلة تختبر بيهم فهمك</h2>
+
+<ol>
+<li>إيه الفرق بين Handoff و Agents as Tools، وامتى تختار كل واحد؟</li>
+<li>ليه الـ Orchestrator في مشروع السفريات اتشالت منه أداة البحث بالإنترنت؟</li>
+<li>إيه الفرق بين Guardrail و Tripwire؟</li>
+<li>ليه الأسعار بتتحسب بـ Calculator tool مش بالموديل؟</li>
+<li>عندك Agent بيبعت فواتير بـ 95% دقة. تنشره؟ وإيه اللي لازم تضيفه قبل النشر؟</li>
+</ol>
+<p>(الإجابات كلها موجودة في الأقسام فوق: 8، 8، 9، 14، 2 و16 و17.)</p>
+<hr />
+<h2 id="s625">خلاصة السلسلة في 10 سطور</h2>
+
+<ol>
+<li>الـ Agent = هدف + أدوات + ذاكرة + تخطيط، مش شات أذكى.</li>
+<li>الـ7 مكونات هي الخريطة: موديل، ذاكرة، أدوات، مخرجات محددة، تحكم في المسار، استقرار، مراجعة بشرية.</li>
+<li>اختيار الموديل قرار هندسي (سرعة/عمق/تكلفة)، مش «الأقوى».</li>
+<li>الأرقام والتواريخ بتتحسب بأداة، مش بالموديل.</li>
+<li>المخرجات دايمًا Schema + Validation.</li>
+<li>القرارات المعروفة تتحكم فيها بنفسك (if/switch)، والـ Agent ياخد القرارات اللي فعلًا محتاجة تفكير.</li>
+<li>Guardrails على الباب أرخص حاجة في السيستم.</li>
+<li>الـ Memory ملف بسيط في التعلّم، وداتابيز لكل مستخدم في البرودكشن.</li>
+<li>اللي بيشتغل «لو كل حاجة تمام» = Demo. اللي بيعرف يتعامل مع الفشل = Production.</li>
+<li>نسبة نجاح 95% في حاجة حرجة مش نجاح، دي 5% مشاكل بتضرب الثقة.</li>
+</ol>
+<hr />
+<p><em>آخر تحديث: 25 ديسمبر 2026. التلخيص مبني على محتوى الفيديوهات الـ18 كاملة (الصوت والوصف والكود المنشور)، وأي أرقام أو أسماء أدوات أو أسعار لازم تتأكد منها من التوثيق الرسمي وقت التنفيذ.</em></p></main></div>
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  bar.style.width=(p*100)+'%';
+});
+const links=[...document.querySelectorAll('nav a')];
+const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const l=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+      if(l){l.classList.add('active');}
+    }
+  });
+},{rootMargin:'-10% 0px -80% 0px'});
+targets.forEach(t=>io.observe(t));
+</script>
+</body>
+</html>
